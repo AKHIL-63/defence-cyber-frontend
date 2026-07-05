@@ -1,0 +1,75 @@
+/* Fix complaint form input visibility */
+input,
+textarea,
+select {
+    background-color: white !important;
+    color: black !important;
+    border: 1px solid #64748b !important;
+    opacity: 1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+/* Complaint form fixed styles */
+.complaint-page {
+    min-height: 100vh;
+    background: #0b1220;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    pointer-events: auto !important;
+}
+
+.complaint-form {
+    width: 420px;
+    background: #111a2e;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10;
+}
+
+.complaint-form h2,
+.complaint-form label {
+    color: white;
+}
+
+.complaint-form input,
+.complaint-form textarea,
+.complaint-form select {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px !important;
+    background: white !important;
+    color: black !important;
+    border: 1px solid #64748b !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+    cursor: text !important;
+    position: relative !important;
+    z-index: 20 !important;
+}
+
+.complaint-form textarea {
+    min-height: 120px;
+}
+
+.complaint-form button {
+    padding: 12px;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
