@@ -1133,3 +1133,26 @@ body {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Fix: without min-width: 0, grid/flex children can grow wider than
+   their column based on their content (like long legend text), causing
+   them to visually spill into the next column instead of wrapping or
+   shrinking. This forces every panel to respect its assigned column. */
+.dashboard-grid,
+.dashboard-grid > *,
+.chart-row,
+.chart-row > *,
+.main-column,
+.right-column,
+.donut-layout,
+.legend-list {
+    min-width: 0;
+}
+
+.donut-layout {
+    flex-wrap: wrap;
+}
+
+.legend-list {
+    overflow: hidden;
+}
