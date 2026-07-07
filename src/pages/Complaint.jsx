@@ -4,6 +4,8 @@ import api from "../api/api";
 import { toast } from "react-toastify";
 import "../App.css";
 
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4MB, well under the server's 6mb limit
+
 function SubmissionToast({ title, category, riskScore, severity, recommendation }) {
     return (
         <div>
@@ -20,10 +22,55 @@ function Complaint() {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [severity, setSeverity] = useState("LOW");
+    const [screenshot, setScreenshot] = useState(null);
+    const [screenshotPreview, setScreenshotPreview] = useState(null);
     const [analysis, setAnalysis] = useState(null);
     const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
+
+    const handleFileChange = (e) => {
+        const file = e.target.files?.[0];
+
+        if (!file) {
+            setScreenshot(null);
+            setScreenshotPreview(null);
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            toast.error("Please choose an image file (PNG, JPG, or WEBP).");
+            e.target.value = "";
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_BYTES) {
+            toast.error("Image is too large. Please choose one under 4MB.");
+            e.target.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            // reader.result is already a full data URL like
+            // "data:image/png;base64,...." which is exactly what the
+            // backend expects and what an <img> tag can render directly.
+            setScreenshot(reader.result);
+            setScreenshotPreview(reader.result);
+        };
+
+        reader.onerror = () => {
+            toast.error("Could not read that image. Please try another file.");
+        };
+
+        reader.readAsDataURL(file);
+    };
+
+    const removeScreenshot = () => {
+        setScreenshot(null);
+        setScreenshotPreview(null);
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -37,7 +84,8 @@ function Complaint() {
                 {
                     title,
                     description,
-                    severity
+                    severity,
+                    screenshot
                 },
                 {
                     headers: {
@@ -133,6 +181,8 @@ function Complaint() {
                                 setTitle("");
                                 setDescription("");
                                 setSeverity("LOW");
+                                setScreenshot(null);
+                                setScreenshotPreview(null);
                                 setAnalysis(null);
                             }}
                         >
@@ -179,6 +229,32 @@ function Complaint() {
                     <option value="HIGH">High</option>
                     <option value="CRITICAL">Critical</option>
                 </select>
+
+                <label>Screenshot / Evidence (optional)</label>
+
+                <input
+                    type="file"
+                    accept="image/png, image/jpeg, image/webp"
+                    onChange={handleFileChange}
+                />
+
+                {screenshotPreview && (
+                    <div className="screenshot-preview-wrap">
+                        <img
+                            src={screenshotPreview}
+                            alt="Incident evidence preview"
+                            className="screenshot-preview"
+                        />
+
+                        <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={removeScreenshot}
+                        >
+                            Remove Image
+                        </button>
+                    </div>
+                )}
 
                 <button type="submit" disabled={loading}>
                     {loading

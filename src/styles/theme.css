@@ -1093,3 +1093,43 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+.evidence-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    cursor: pointer;
+}
+
+.screenshot-preview-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 4px;
+}
+
+.screenshot-preview {
+    max-width: 160px;
+    max-height: 160px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    object-fit: cover;
+}
+
+.status-select {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.status-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

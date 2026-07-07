@@ -140,6 +140,7 @@ function MemberDashboard() {
                             <th>Severity</th>
                             <th>Status</th>
                             <th>AI Safety Recommendation</th>
+                            <th>Evidence</th>
                             <th>Date</th>
                         </tr>
                     </thead>
@@ -147,7 +148,7 @@ function MemberDashboard() {
                     <tbody>
                         {incidents.length === 0 ? (
                             <tr>
-                                <td colSpan="8">
+                                <td colSpan="9">
                                     No reports submitted yet. Click "Report New Incident" to submit one.
                                 </td>
                             </tr>
@@ -167,6 +168,19 @@ function MemberDashboard() {
                                     <td style={{ minWidth: "280px" }}>
                                         {item.recommendation ||
                                             "Your report is under review. Preserve evidence and wait for safety guidance."}
+                                    </td>
+                                    <td>
+                                        {item.screenshot ? (
+                                            <a href={item.screenshot} target="_blank" rel="noreferrer">
+                                                <img
+                                                    src={item.screenshot}
+                                                    alt="Incident evidence"
+                                                    className="evidence-thumb"
+                                                />
+                                            </a>
+                                        ) : (
+                                            "-"
+                                        )}
                                     </td>
                                     <td>
                                         {item.created_at

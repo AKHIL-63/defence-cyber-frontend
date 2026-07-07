@@ -384,6 +384,7 @@ function Dashboard() {
                                                 <th>Severity</th>
                                                 <th>Status</th>
                                                 <th>AI Recommendation</th>
+                                                <th>Evidence</th>
                                                 <th>Date</th>
                                             </tr>
                                         </thead>
@@ -391,7 +392,7 @@ function Dashboard() {
                                         <tbody>
                                             {incidents.length === 0 ? (
                                                 <tr>
-                                                    <td colSpan="8" className="empty-row">
+                                                    <td colSpan="9" className="empty-row">
                                                         No incidents found.
                                                     </td>
                                                 </tr>
@@ -439,6 +440,19 @@ function Dashboard() {
                                                         </td>
                                                         <td className="recommendation-cell">
                                                             {item.recommendation || "No recommendation available"}
+                                                        </td>
+                                                        <td>
+                                                            {item.screenshot ? (
+                                                                <a href={item.screenshot} target="_blank" rel="noreferrer">
+                                                                    <img
+                                                                        src={item.screenshot}
+                                                                        alt="Incident evidence"
+                                                                        className="evidence-thumb"
+                                                                    />
+                                                                </a>
+                                                            ) : (
+                                                                "-"
+                                                            )}
                                                         </td>
                                                         <td>
                                                             {item.created_at
@@ -490,31 +504,6 @@ function Dashboard() {
 
                                 <button className="full-width-btn" onClick={loadDashboard}>
                                     VIEW ALL ACTIVITY
-                                </button>
-                            </section>
-
-                            <section className="soc-panel map-panel">
-                                <h3>THREAT MAP</h3>
-
-                                <div className="india-map">
-                                    <div className="map-glow glow-one"></div>
-                                    <div className="map-glow glow-two"></div>
-                                    <div className="map-glow glow-three"></div>
-                                    <div className="india-shape">🇮🇳</div>
-                                </div>
-
-                                <p>High Threat Regions</p>
-
-                                <div className="region-tags">
-                                    <span>J&K</span>
-                                    <span>NE</span>
-                                    <span>WB</span>
-                                    <span>MH</span>
-                                    <span>DL</span>
-                                </div>
-
-                                <button className="full-width-btn">
-                                    VIEW FULL MAP
                                 </button>
                             </section>
 
